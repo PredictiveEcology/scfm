@@ -35,7 +35,12 @@ defineModule(sim, list(
     "PredictiveEcology/SpaDES.tools (>= 1.0.2.9001)",
     "purrr", "reproducible", "sf", "stats", "terra"
   ),
+  spatialExtent = "CAN", # its data (NFI, NFDB, NTEMS, Canadian ecoregions) cover Canada only
   parameters = rbind(
+    defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA,
+                      "This module's processes do not reach beyond the area results are wanted for. Read by ",
+                      "SpaDES.core::simInit() to buffer studyAreaReporting into studyArea; set by the module, ",
+                      "users cannot change it."),
     defineParameter("buffDist", "numeric", 2e5, 1, 1e6,
                     paste("If studyAreaCalibration is not supplied, this parameter will be",
                           "used to buffer create it via buffering studyArea")),

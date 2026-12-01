@@ -20,7 +20,12 @@ defineModule(sim, list(
   ),
   loadOrder = list(after = c("scfmLandcoverInit"),
                    before = c("scfmDriver", "scfmIgnition", "scfmEscape", "scfmSpread")),
+  spatialExtent = "CAN", # its data (NFI, NFDB, NTEMS, Canadian ecoregions) cover Canada only
   parameters = rbind(
+    defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA,
+                      "This module's processes do not reach beyond the area results are wanted for. Read by ",
+                      "SpaDES.core::simInit() to buffer studyAreaReporting into studyArea; set by the module, ",
+                      "users cannot change it."),
     defineParameter("empiricalMaxSizeFactor", "numeric", 1.2, 1, 10,
                     desc = "scale `xMax` by this if HD estimator fails"),
     defineParameter("fireCause", "character", c("N"), NA_character_, NA_character_,

@@ -23,6 +23,10 @@ defineModule(sim, list(
                   "PredictiveEcology/scfmutils@development (>= 2.0.7)",
                   "PredictiveEcology/SpaDES.tools (>= 1.0.2.9001)"),
   parameters = rbind(
+    defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA,
+                      "This module's processes do not reach beyond the area results are wanted for. Read by ",
+                      "SpaDES.core::simInit() to buffer studyAreaReporting into studyArea; set by the module, ",
+                      "users cannot change it."),
     defineParameter("buffDist", "numeric", 5e3, 0, 1e5,
                     "Buffer width for fire landscape calibration"),
     defineParameter("cloudFolderID", "character", NULL, NA, NA, "URL for Google-drive-backed cloud cache"),
