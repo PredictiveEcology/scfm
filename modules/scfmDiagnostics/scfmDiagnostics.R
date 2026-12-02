@@ -26,8 +26,8 @@ defineModule(sim, list(
   parameters = bindrows(
     defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA,
                       "This module's processes do not reach beyond the area results are wanted for. Read by ",
-                      "SpaDES.core::simInit() to buffer studyAreaReporting into studyArea; set by the module, ",
-                      "users cannot change it."),
+                      "SpaDES.core::simInit() to buffer studyAreaReporting into studyArea; set by the module; ",
+                      "a user may change it."),
     defineParameter("mode", "character", "single", NA, NA,
                     paste("use 'single' to run part of an scfm simulation (i.e., along with other scfm modules);",
                           "use 'multi' to run as part of postprocessing multiple scfm runs.")),

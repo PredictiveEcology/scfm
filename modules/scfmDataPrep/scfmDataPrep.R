@@ -38,8 +38,8 @@ defineModule(sim, list(
   parameters = rbind(
     defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA,
                       "This module's processes do not reach beyond the area results are wanted for. Read by ",
-                      "SpaDES.core::simInit() to buffer studyAreaReporting into studyArea; set by the module, ",
-                      "users cannot change it."),
+                      "SpaDES.core::simInit() to buffer studyAreaReporting into studyArea; set by the module; ",
+                      "a user may change it."),
     defineParameter("buffDist", "numeric", 2e5, 1, 1e6,
                     paste("If studyAreaCalibration is not supplied, this parameter will be",
                           "used to buffer create it via buffering studyArea")),

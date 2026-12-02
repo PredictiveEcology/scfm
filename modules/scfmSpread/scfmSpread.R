@@ -25,7 +25,7 @@ defineModule(sim, list(
                       "Metres that fire spread reaches beyond the area results are wanted for: 20 km, the ",
                       "buffer fireSense uses around its fire landscapes; not yet derived from this landscape's ",
                       "fire sizes. Read by SpaDES.core::simInit() to buffer studyAreaReporting into studyArea; ",
-                      "set by the module, users cannot change it."),
+                      "set by the module; a user may change it."),
     defineParameter("dataYear", "numeric", 2011, 1985, 2020,
                     desc = paste("used to select the year of landcover data used to create",
                                  "`flammableMap` if the obejct is unsupplied")),
