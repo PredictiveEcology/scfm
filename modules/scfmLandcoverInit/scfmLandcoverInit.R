@@ -29,7 +29,6 @@ defineModule(sim, list(
     "PredictiveEcology/scfmutils@development (>= 2.0.4)",
     "reproducible", "sf", "terra"
   ),
-  spatialExtent = "CAN", # its data (NFI, NFDB, NTEMS, Canadian ecoregions) cover Canada only
   parameters = rbind(
     defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA,
                       "This module's processes do not reach beyond the area results are wanted for. Read by ",
