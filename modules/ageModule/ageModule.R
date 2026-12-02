@@ -16,6 +16,10 @@ defineModule(sim, list(
                   "PredictiveEcology/LandR@development",
                   "PredictiveEcology/scfmutils@development (>= 2.0.1)"),
   parameters = rbind(
+    defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA,
+                      "This module's processes do not reach beyond the area results are wanted for. Read by ",
+                      "SpaDES.core::simInit() to buffer studyAreaReporting into studyArea; set by the module; ",
+                      "a user may change it."),
     defineParameter("initialAge", "numeric", 99.0, 0, 1e4,
                     "initial age"),
     defineParameter("maxAge", "numeric", 200, 0, 2**16 - 1,
