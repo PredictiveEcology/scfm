@@ -7,13 +7,16 @@ defineModule(sim, list(
     person(c("Steve", "G"), "Cumming", email = "stevec@sbf.ulaval.ca", role = c("aut", "cre"))
   ),
   childModules = character(),
-  version = list(ageModule = "2.1.0"),
+  version = list(ageModule = "2.1.0.9000"),
   timeframe = as.POSIXlt(c(NA, NA)),
   timeunit = "year",
   citation = list("citation.bib"),
   documentation = list("README.txt", "ageModule.Rmd"),
   reqdPkgs = list("httr2", "RColorBrewer", "sf", "terra",
                   "PredictiveEcology/LandR@development",
+                  ## prepInputsStandAgeMap(), which LandR re-exports, lives here: named so that a change
+                  ## to it alone re-runs this module where a pipeline fingerprints modules by reqdPkgs
+                  "PredictiveEcology/forestInputs@development (>= 0.0.1.9005)",
                   "PredictiveEcology/scfmutils@development (>= 2.0.1)"),
   parameters = rbind(
     defineParameter("initialAge", "numeric", 99.0, 0, 1e4,
