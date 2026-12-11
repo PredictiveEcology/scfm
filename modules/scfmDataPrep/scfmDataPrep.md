@@ -1,7 +1,7 @@
 ---
 title: "scfmDataPrep Manual"
 subtitle: "v.2.1.0"
-date: "Last updated: 2026-11-05"
+date: "Last updated: 2026-12-11"
 output:
   bookdown::html_document2:
     toc: true
