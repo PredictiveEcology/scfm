@@ -30,6 +30,10 @@ defineModule(sim, list(
     "reproducible", "sf", "terra"
   ),
   parameters = rbind(
+    defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA,
+                      "This module's processes do not reach beyond the area results are wanted for. Read by ",
+                      "SpaDES.core::simInit() to buffer studyAreaReporting into studyArea; set by the module; ",
+                      "a user may change it."),
     defineParameter("dataYear", "numeric", 2011, 1985, 2020,
                     desc = paste("used to select the year of landcover data used to create",
                                  "flammableMap if the obejct is unsupplied")),
